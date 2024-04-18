@@ -1,0 +1,4 @@
+cd '/Users/Connie/Documents/0Empresa'
+Connie@Rodrigos-MBP 0Empresa % cd 'New Code'
+Connie@Rodrigos-MBP New Code % source venv/bin/activate   
+Connie@Rodrigos-MBP New Code %deactivate

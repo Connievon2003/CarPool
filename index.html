@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <link rel='stylesheet' type='text/css' href='style.css'>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=KoHo:wght@200;300;400;500&display=swap');
+        </style>
+        <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </head>
+      <title>CarPool</title>
+    </head>
+    <body>
+        <div class="navbar">
+            <div class="title-container">
+                <h1><img src="/images/Carpool just name.png" alt="CarPool"></h1>
+                <h2>share your journey</h2>
+            </div>
+            <div class="icons-container">
+                <a href="{{ url_for('login') }}" class="icon-link">
+                    <div class="icon-circle">
+                        <img src="/images/icons8-log-in-50.png" alt="Login" class="nav-icon">
+                        <div class="middle">
+                            <div class="text">Log in</div>
+                        </div>
+                    </div>
+                </a>
+                        
+                <a href="{{ url_for('register') }}" class="icon-link">
+                    <div class="icon-circle">
+                        <img src="/images/icons8-register-100.png" alt="Register" class="nav-icon">
+                        <div class="middle">
+                            <div class="text">Register</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="Hmenu-container">
+                <!-- Hamburger menu button -->
+                <input type="checkbox" id="menu-toggle" class="menu-input">
+                <label for="menu-toggle" id="menu-button">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                
+                    <div id="nav-links">
+                        <h3>Menu</h3>
+                        <ul>
+                            <li><a href="{{ url_for('login') }}">Log in</a></li>
+                            <li><a href="{{ url_for('register') }}">Register</a></li>
+                        </ul>
+                    </div>
+                </label>
+            </div>
+        </div>
+        <br>
+            <div class="container_index">
+                <img src="/images/2478129 copy3 copy.jpg" alt="A bus travelling through Australia" class="below-nav-image">
+                <form action="{{ url_for('search_rides') }}" method="post" class="search-form">
+                    <div class="from">
+                        <label for="dropoff" class="form-label">FROM:</label>
+                        <div id="locationField">
+                            <input type="text" id="pickup" name="pickup" required placeholder="Pickup Location" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="to">
+                        <label for="dropoff" class="form-label">TO:</label>
+                        <div id="locationField">
+                            <input type="text" id="dropoff" name="dropoff" placeholder="Dropoff Location" required class="form-input">
+                        </div>
+                    </div>
+        
+                    <div class="date">
+                        <label for="preferred_date" class="form-label">DATE:</label>
+                        <input type="text" id="preferred_date" name="preferred_date" placeholder="dd/mm/yyyy" min="{{currentDate}}"  onfocus="(this.type='date')" required class="form-input">
+                    </div>
+        
+                    <input type="submit" value="SEARCH" class="search-button">
+                </form>
+                <br>
+                <div class="available-rides-container">
+                    <h2>COMING SOON!</h2>
+                </div>
+                <br>
+                <div class="shared">
+                    <img src="/images/icons8-dollar-sign-100.png" alt="Register" class="icon-info">
+                    <h2>Shared travel at low prices</h2>
+                    <p>Our web application offers "Shared travel at low prices," allowing users to book rides with fellow drivers heading in the same direction. This cost-effective and eco-friendly option reduces congestion and contributes to a greener future, making it an ideal choice for budget and environmentally-conscious travelers.</p>
+                </div>
+                <div class="trust">
+                    <img src="/images/icons8-user-50.png" alt="Register" class="icon-info">   
+                    <h2>Trust your driver</h2>
+                    <p>Trust and safety are paramount in our system, as we diligently verify all users for your protection. With thorough background checks, license validation, and user reviews, you can trust your driver and enjoy peace of mind during your journey. This trust not only enhances the travel experience but also fosters a secure and interconnected community of travelers.</p>
+                </div>
+                <div class="easy">
+                    <img src="/images/icons8-easy-100.png" alt="Register" class="icon-info">  
+                    <h2>Quick and easy to use</h2>
+                    <p>Booking rides and connecting with drivers is quick and straightforward, ensuring that you can easily find and arrange your shared travel without any unnecessary complications or delays. Our intuitive interface makes the entire process a breeze, saving you time and effort while still prioritizing safety and convenience.</p>
+                </div> 
+            </div>
+
+        <footer>
+            <div class="footer-content">
+                <a href="{{ url_for('about_us') }}">About Us</a> | 
+                <a href="{{ url_for('how_to_use') }}">How to Use</a>
+            </div>
+        </footer>
+    </body>
+</html>

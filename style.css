@@ -1,0 +1,817 @@
+/* Basic reset for padding and margin */
+* {
+  margin: 0rem;
+  padding: 0rem;
+  box-sizing: border-box;
+}
+body, input, h3 {
+  font-size: clamp(1rem, 1rem + 0.5vw, 1.25rem);
+  font-family: 'Koho', sans-serif;
+  color:#475184;
+}
+.flash-message {
+  color: red;
+  padding: 0.9375rem;
+}
+li {
+  margin: .9375rem 0rem;
+}
+
+ul {
+  list-style-type: none;
+}
+
+/****************************Section Navigation Bar************************/
+.navbar {
+  width: 100%;
+  height: clamp(6rem, calc((7.5 * 16 / 1280) * 100vw), 7.5rem); 
+  background: linear-gradient(to right, white, #C23414);
+  /* position: relative; */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+}
+.navbar .icons-container,
+.navbar .title-container {
+  height: 100%;
+  display: flex;
+  gap: 1.25rem;
+}
+.title-container{
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.icons-container {
+  display: none;
+  align-items: center;
+  margin-right: 1.25rem;
+}
+/* Style for the h1 title */
+.navbar .title-container h1 img {
+  width: clamp(190px, 80%, 250px); /* Example: min-width: 100px, responsive size: 50%, max-width: 300px */
+  height: auto; /* Maintain aspect ratio */
+  display: block; /* Use block to apply width and height properly */
+  margin-left: clamp(0px, 2%, 20px);
+}
+
+.navbar .title-container h1 a{
+  font-family: 'Koho', sans-serif; 
+  font-size:  clamp(2rem, calc((2.5 * 16 / 1280) * 100vw), 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #C23414;
+  display: inline-block;
+  vertical-align: middle;
+  text-decoration: none; 
+}
+/* Style for the h2 title */
+.navbar .title-container h2 {
+  font-family: 'Koho', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  vertical-align: middle; 
+  color: #C23414;
+  display: none;
+  margin-left: 1.25rem;
+  /* margin-top: .9375rem; */
+}
+.navbar .title-link:hover ,
+.navbar h1 a:hover{
+  text-decoration: underline;
+}
+.navbar a:hover{
+  text-decoration: none;
+}
+/* Navigation links styling */
+.title-link {
+  text-decoration: none; 
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  display: none;
+  vertical-align: middle; 
+}
+/* Icon styles */
+.icon-link {
+  display: none;
+  align-items: center;
+}
+.icon-circle {
+  width: 3.75rem;
+  height: 3.75rem;
+  background-color: white;
+  border-radius: 50%; 
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+}
+.nav-icon {
+  width: auto; 
+  height: 3.125rem; 
+  object-fit: contain;
+  position: absolute;
+  display: block;
+  opacity: 1;
+  transition: .5s ease;
+  backface-visibility: hidden;
+}
+.middle{
+  transition: .5s ease;
+  opacity: 0;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+}
+.icon-circle:hover .nav-icon {
+  opacity: 0.3;
+}
+.icon-circle:hover .middle {
+  opacity: 1;
+  width: 3.75rem;
+  height: 3.75rem;
+  background-color: #C23414;
+  border-radius: 50%; 
+}
+.text {
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 400;
+  padding: 0.625rem 0.625rem;
+  align-self: center;
+  justify-self: center; 
+}
+
+/****************************Section Navigation Hamburger************************/
+/* Hamburger menu button styles*/
+.bar {
+  width: 2.5rem;
+  height: 0.375rem;
+  background-color: white;
+  margin:  0.375rem 0rem;
+  border-radius: 0.125rem;
+  transition: 0.4s;
+}
+#menu-toggle{
+  z-index: -1;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  padding-right: 1.25rem;
+}
+.Hmenu-container {
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  padding-right: 1.25rem;
+}
+#menu-button #nav-links {
+  visibility: hidden;
+  position: fixed;
+  top: 0;
+  right: -15.625rem;
+  width: 12.5rem;
+  height: 100%;
+  background-color: #C23414;
+  padding: 0rem 0.625rem;
+  box-sizing: border-box;
+  display: inline;
+  z-index: 2;
+}
+#menu-button h3{
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0.625rem 0rem;
+  text-align: center;
+}
+#menu-button ul {
+  padding-left: 0px;
+}
+#menu-button li {
+  list-style-type: none;
+  line-height: 3rem;
+}
+#menu-button a{
+  padding: 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  padding: 0.625rem;
+  justify-self: center;
+}
+#menu-button a:hover {
+  text-decoration: underline;
+}
+/* Show menu when checkbox is checked */
+#menu-toggle:checked + #menu-button #nav-links {
+  visibility: visible;
+  right: 0;
+}
+
+/*********************Section Style home/index elements************************/
+/* For the labels right on top of each input rectangle */
+.form-label {
+  font-size: clamp(1.125rem, calc((1.5 * 16 / 1280) * 100vw), 1.5rem);
+  color: #C23414;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.0625rem;
+}
+/* Common styles for the input fields */
+.form-input {
+  width: clamp(10rem, calc((14.372 * 16 / 1280) * 100vw), 14.372rem);
+  height: clamp(3rem, calc((4.3125 * 16 / 1280) * 100vw), 4.3125rem);
+  background-color: white;
+  border: 2px solid #475184;
+  border-radius: 0.625rem;
+  box-shadow: 0.125rem 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+  padding-left: 0.625rem;
+}
+.icon-info {
+  float: left;  /* Allows text to wrap around the image */
+  margin-right: 0.9375rem;  /* Adds some space between the image and the text that wraps around it */
+  width: 3.125rem;
+  height: 3.125rem;
+  object-fit: contain;
+}
+.shared .trust .easy h2 {
+  font-size: clamp(1.125rem, 1.125rem + 0.5vw, 1.5625rem);
+  clear: left; /* Clears the float, so this element goes below the image */
+  margin-top: 0.625rem; /* Some space between the image and the h2 */
+  margin-bottom: 0.625rem; /* Space between h2 and p */
+  color: #475184;
+}
+.shared .trust .easy p {
+  font-size: clamp(1rem, 1rem + 0.5vw, 1.125rem);
+  margin: 0; /* Remove default margins */
+  color: #475184;
+}
+/* Style for the search button */
+.search-button {
+  font-size: clamp(1rem, calc((1.125 * 16 / 1280) * 100vw), 1.125rem);
+  width: clamp(7rem, 64vw, 8.125rem);
+  height: clamp(2rem, 10vw, 2.5rem);
+  background-color: #475184;
+  font-family: 'Koho', sans-serif;
+  font-weight: 500;
+  color: white;
+  border: none;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  display: block;
+  margin: 1.275rem 0rem;
+}
+.search-button:hover {
+  background-color: #36406b;
+}
+/* buttons for booking the rides only */
+.search-button-book-ride{
+  font-size: clamp(1rem, calc((1.125 * 16 / 1280) * 100vw), 1.125rem);
+  width: clamp(7rem, 64vw, 8.125rem);
+  height: clamp(2rem, 10vw, 2.5rem);
+  background-color: #FAECEA;
+  font-family: 'Koho', sans-serif;
+  font-weight: 500;
+  color: #475184;
+  border: 0.125rem solid #475184; 
+  border-radius: 0.625rem;
+  cursor: pointer;
+  display:inline;
+  padding: 0.5rem;
+  /* margin: 0.625rem; */
+}
+.search-button-book-ride:hover {
+  background-color: #ee785d;
+}
+.user-name h1{
+  font-size: clamp(1.5rem, calc((2 * 16 / 1280) * 100vw), 2rem);
+  color: #475184;
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+}
+/* Style the h2 tag inside the container */
+.available-rides-container h2, .ride-section h2, .drive-section h2 {
+  font-size: clamp(1.5rem, calc((1.875 * 16 / 1280) * 100vw), 1.875rem);
+  color: #475184;
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+  margin-left: 1.5rem;
+}
+/* Style the links inside the container */
+.available-rides-container a, .ride-section a, .drive-section a {
+  color: #475184; 
+  font-size: clamp(1rem, calc((1.125 * 16 / 1280) * 100vw), 1.125rem);
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+  margin-left: 1.25rem;
+  padding-bottom: 0.625rem;
+}
+/* Style the placeholder message */
+.available-rides-container p, .ride-section p, .drive-section p {
+  color: #C23414; 
+  font-family: 'Koho', sans-serif;
+  font-size: clamp(1rem, calc((1.125 * 16 / 1280) * 100vw), 1.125rem);
+  letter-spacing: 0.05em;
+  margin-left: 1.25rem;
+  padding-bottom: 0.625rem;
+}
+
+/****************************Section Grid Index Page************************/
+/* Grid design for index page */
+.container_index{
+  display: grid;
+  grid-gap: 0rem 0.625rem;
+  grid-template-areas: 
+    "image"  
+    "input"
+    "avRides"
+    "shared"
+    "trust"
+    "easy";
+}
+/* Image in index page */
+.below-nav-image {
+  grid-area: image;
+  width: 100%;
+}
+/* Available rides after search */
+.available-rides-container {
+  grid-area: avRides;
+  margin: 1.25rem 0rem 1.25rem 1.25rem;
+}
+.available-rides-container a{
+  text-decoration: none;
+}
+/* the three info sections */
+.shared{
+  grid-area: shared;
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+  color: #475184;
+  background-color: #FAECEA;
+  margin: 1.25rem;
+  padding: 1rem;
+}
+.trust{
+  grid-area: trust;
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+  color: #475184;
+  background-color: #FAECEA;
+  margin: 1.25rem;
+  padding: 1rem;
+}
+.easy{
+  grid-area: easy;
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+  color: #475184;
+  background-color: #FAECEA;
+  margin: 1.25rem;
+  padding: 1rem;
+}
+
+/* Grid container for the input fields */
+.search-form{
+  grid-area: input;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-gap: 0.625rem;
+  margin-left: 1.25rem;
+  grid-template-areas: 
+    "from"
+    "to"
+    "date"
+    "search";  
+}
+
+/****************************Section Grid Home Page************************/
+/* Grid design for home page */
+.container_home{
+  display: grid;
+  grid-gap: 0rem 0.625rem  ;
+  grid-template-areas: 
+    "user-name"
+    "input"  
+    "map"  
+    "avRides"
+    "rides"
+    "drives";
+}
+/* items from the home page */
+.user-name{
+  grid-area: user-name;
+  font-family: 'Koho', sans-serif;
+  letter-spacing: 0.05em;
+  color: #475184;
+  margin-left: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.map {
+  grid-area: map;
+  width: 100%;
+  margin-left: 1.25rem;
+}
+.ride-section {
+  grid-area: rides;
+  margin: 1.25rem;
+  color: #475184;
+  background-color: #FAECEA;
+  padding: 1rem;
+}
+.drive-section {
+  grid-area: drives;
+  margin: 1.25rem;
+  color: #475184;
+  background-color: #FAECEA;
+  padding: 1rem;
+}
+
+/* Grid container for the input fields, defines positioning */
+.search-form-home{
+  grid-area: input;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-gap: 0.625rem;
+  margin-left: 1.25rem;
+  grid-template-areas: 
+    "from"
+    "to"
+    "date"
+    "search";
+}
+
+.from{
+  grid-area: from;
+}
+.to{
+  grid-area: to;
+}
+.date{
+  grid-area: date;
+}
+.search{
+  grid-area: search;
+} 
+
+/****************************Section Media queries************************/
+@media screen and (min-width: 750px) {
+  /* Grid design for index page */
+  .container_home{
+    display: grid;
+    grid-gap: 0.9375rem;
+    grid-template-areas: 
+      "user-name user-name"
+      "input input"  
+      "map map"  
+      "avRides avRides"
+      "rides rides"
+      "drives drives";
+  }
+  
+  /* Container for the input fields, defines positioning */
+  .search-form{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    grid-gap: 0.625rem;
+    align-items: end;
+    grid-template-areas: 
+      "from to date search";
+  }
+
+  .container_index{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    grid-gap: 0.9375rem;
+    grid-template-areas: 
+      "image image image"
+      "input input input"
+      "avRides avRides avRides"
+      "shared shared shared"
+      "trust trust trust"
+      "easy easy easy";
+    }
+
+  .search-form-home{
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: auto;
+    grid-gap: 0.625rem 3rem;
+    justify-self: center;
+    align-items: end;
+    grid-template-areas: 
+      "from to date search";
+  }
+  .search-button{
+    margin: 0rem;
+    /* align-self: end; */
+  }
+  .map {
+    margin-left: clamp(3rem, calc((7 * 16 / 1280) * 100vw), 7rem);
+  }
+
+  /****************************Section Navigation Bar************************/
+    .navbar .title-container h2 {
+      display: inline-block;
+    }
+    .icons-container {
+      display: flex;
+    }
+    .title-link {
+      display: flex;
+    }
+    .icon-link {
+      display: flex;
+    }
+    .Hmenu-container {
+      display: none;
+    }
+    .navbar{
+      justify-content: space-between;
+    }
+}
+
+@media screen and (min-width: 1280px) {
+  .container_index{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    grid-gap: 1.25rem;
+    grid-template-areas: 
+      "image image image"
+      "avRides avRides avRides"
+      "shared trust easy"
+  }
+  .below-nav-image {
+    grid-area: image;
+    z-index: -1;
+    width: 100%;
+  }
+   /* Container for the input fields, defines positioning */
+   .search-form {
+    grid-area: image;
+    grid-column-start: 3;
+    margin-left: 3.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-gap: 0rem 0.625rem;
+    align-items: center;
+    grid-template-areas: 
+      "from"
+      "to"
+      "date"
+      "search";
+  }
+  /* Grid design for index page */
+  .container_home{
+    display: grid;
+    grid-gap: 0.9375rem;
+    grid-template-areas: 
+      "user-name user-name"
+      "input input"  
+      "map map"  
+      "avRides avRides"
+      "rides drives";
+  }
+  .search-form-home{
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: auto;
+    grid-gap: 0.625rem 3rem;
+    justify-self: center;
+    align-items: end;
+    grid-template-areas: 
+      "from to date search";
+  }
+  .map {
+    margin-left: clamp(2rem, calc((12 * 16 / 1280) * 100vw), 12rem);
+  }
+
+  /****************************Section Navigation Bar************************/
+  .navbar .title-container h2 {
+    display: inline-block;
+  }
+  .title-link {
+    display: flex;
+  }
+  .icon-link {
+    display: flex;
+  }
+  .Hmenu-container {
+    display: none;
+  }
+  .navbar{
+    justify-content: space-between;
+  }
+}
+
+
+/*Please leave, Without the hight and width the map breaks*/
+#map {
+  display: inline-block;
+  height: 550px;
+  width: 80%;
+}
+
+/****************************Section Footer************************/
+footer {
+  background-color: white;
+  color: #475184;
+  padding: 1.25rem 0rem;
+  position: relative;
+  bottom: 0rem;
+  width: 100%;
+  font-size: 1.125rem;
+  font-family: 'Koho', sans-serif;
+}
+.footer-content {
+  text-align: right;
+  margin-right: 4.0625rem;
+}
+.footer-content a {
+  color: #475184;
+  text-decoration: none;
+  margin: 0rem 0.625rem;
+}
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+/****************************Section Forms validation************************/
+#IMPORT
+/* Style the submit button */
+input[type=submit] {
+  background-color: #04AA6D;
+  color: white;
+}
+
+/* Style the container for inputs */
+.container {
+  background-color: #f1f1f1;
+  padding: 20px;
+}
+
+/* The message box is shown when the user clicks on the password field */
+#message {
+  display:none;
+  background: #f1f1f1;
+  color: #000;
+  position: relative;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+#message p {
+  padding: 10px 35px;
+  font-size: 18px;
+}
+
+/* Add a green text color and a checkmark when the requirements are right */
+.valid {
+  color: green;
+}
+
+.valid:before {
+  position: relative;
+  left: -35px;
+  content: "✔";
+}
+
+/* Add a red text color and an "x" icon when the requirements are wrong */
+.invalid {
+  color: red;
+}
+
+.invalid:before {
+  position: relative;
+  left: -35px;
+  content: "✖";
+}
+
+/****************************Section Forms Styling************************/
+
+.header {
+  text-align: center;
+  font-family: 'Koho', sans-serif;
+  font-size: 2.5rem;
+  color: #475184;
+  margin: 1.25rem;
+}
+
+.trip-form-container {
+  display: flex;
+  flex-direction: column;
+  background-color: #FAECEA;
+  max-width: max-content;
+  margin: 1.25rem;
+  padding: 2rem;
+}
+
+.edit-user-container {
+  display: flex;
+  max-width: 600px; 
+  flex-direction: column;
+  background-color: #FAECEA;
+  margin: 1.25rem;
+  padding: 2rem;
+  flex-grow: 1;
+}
+
+.center-grid{
+  display: grid;
+  justify-content: center;
+  align-content: center;
+}
+
+.trip-form-container input[type=text], 
+.trip-form-container input[type=datetime-local], 
+.trip-form-container input[type=number], 
+.trip-form-container input[type=password],
+.trip-form-container input[type=email],
+.trip-form-container select,
+.trip-form-container textarea,
+.edit-user-container input[type=text], 
+.edit-user-container input[type=datetime-local], 
+.edit-user-container input[type=number], 
+.edit-user-container input[type=password],
+.edit-user-container input[type=email], 
+.edit-user-container select, 
+.edit-user-container textarea {
+  width: 100%;
+  padding: 0.625rem;
+  margin: 0.3125rem 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  border-radius: 0.625rem;
+  margin-bottom: 1.25rem;
+}
+
+.trip-form-container p, h2 {
+  font-weight: 700;
+}
+
+/***************************Section Admin/User Tabs*************************/
+
+[data-tab-info] {
+  display: none;
+}
+
+.active[data-tab-info] {
+  display: block;
+  box-sizing: border-box;
+}
+
+.tab-content {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  font-size: 1.25rem;
+  font-family: 'Koho', sans-serif;
+  font-weight: 500;
+  color: #475184;
+}
+
+.tabs {
+  border-bottom: 1px solid #475184;
+  background-color: white;
+  font-size: 1.5625rem;
+  color: #475184;
+  display: flex;
+  margin: 0;
+  
+}
+
+.tabs span {
+  flex: 1;
+  background:  #FAECEA;
+  padding: 10px;
+  border: 1px solid #475184;
+  border-top-left-radius: 0.625rem; /* Rounded top-left corner */
+  border-top-right-radius: 1.875rem;/* Rounded top-right corner */
+}
+
+.tabs span:hover {
+  background: #ee785d;
+  cursor: pointer;
+  color: black;
+}
+
+
