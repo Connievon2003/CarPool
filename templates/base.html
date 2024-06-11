@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <link rel='stylesheet' type='text/css' href='/static/scripts/style.css'>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=KoHo:wght@200;300;400;500&display=swap');
+        </style>
+        <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    </head>{% if title %}
+    <title>{{ title }} - Carpool</title>
+    {% else %}
+    <title>Carpool</title>
+    {% endif %}
+  </head>
+    </head>
+    <body>
+        <div class="navbar">
+            <div class="title-container">
+                <h1><a href="{{ url_for('index') }}"><img src="/static/images/Carpool just name.png" alt="CarPool"></a></h1>
+                <h2>share your journey</h2>
+            </div>
+            <div class="icons-container">
+                <a href="{{ url_for('login') }}" class="icon-link">
+                    <div class="icon-circle">
+                        <img src="/static/images//icons8-log-in-50.png" alt="Login" class="nav-icon">
+                        <div class="middle">
+                            <div class="text">Log in</div>
+                        </div>
+                    </div>
+                </a>
+                        
+                <a href="{{ url_for('register') }}" class="icon-link">
+                    <div class="icon-circle">
+                        <img src="/static/images/icons8-register-100.png" alt="Register" class="nav-icon">
+                        <div class="middle">
+                            <div class="text">Register</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="Hmenu-container">
+                <!-- Hamburger menu button -->
+                <input type="checkbox" id="menu-toggle" class="menu-input">
+                <label for="menu-toggle" id="menu-button">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                
+                    <div id="nav-links">
+                        <h3>Menu</h3>
+                        <ul>
+                            <li><a href="{{ url_for('login') }}">Log in</a></li>
+                            <li><a href="{{ url_for('register') }}">Register</a></li>
+                        </ul>
+                    </div>
+                </label>
+            </div>
+        </div>    
+        {% block content %}{% endblock %}
+
+        <footer>
+            <div class="footer-content">
+                <a href="{{ url_for('about_us') }}">About Us</a> | 
+                <a href="{{ url_for('how_to_use') }}">How to Use</a>
+            </div>
+        </footer>
+    </body>
+</html>        

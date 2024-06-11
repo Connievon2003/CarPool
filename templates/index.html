@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<body>
+        <br>
+            <div class="container_index">
+                <img src="/static/images/2478129 copy3 copy.jpg" alt="A bus travelling through Australia" class="below-nav-image">
+                <form action="{{ url_for('search_rides') }}" method="post" class="search-form">
+                    <div class="from">
+                        <label for="dropoff" class="form-label">FROM:</label>
+                        <div id="locationField">
+                            <input type="text" id="pickup" name="pickup" required placeholder="Pickup Location" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="to">
+                        <label for="dropoff" class="form-label">TO:</label>
+                        <div id="locationField">
+                            <input type="text" id="dropoff" name="dropoff" placeholder="Dropoff Location" required class="form-input">
+                        </div>
+                    </div>
+        
+                    <div class="date">
+                        <label for="preferred_date" class="form-label">DATE:</label>
+                        <input type="text" id="preferred_date" name="preferred_date" placeholder="dd/mm/yyyy" min="{{currentDate}}"  onfocus="(this.type='date')" required class="form-input">
+                    </div>
+        
+                    <input type="submit" value="SEARCH" class="search-button">
+                </form>
+                <br>
+                <div class="available-rides-container">
+                    <h2>COMING SOON!</h2>
+                </div>
+                <br>
+                <div class="shared">
+                    <img src="/static/images/icons8-dollar-sign-100.png" alt="Shared" class="icon-info">
+                    <h2>Shared travel at low prices</h2>
+                    <p>Our web application offers "Shared travel at low prices," allowing users to book rides with fellow drivers heading in the same direction. This cost-effective and eco-friendly option reduces congestion and contributes to a greener future, making it an ideal choice for budget and environmentally-conscious travelers.</p>
+                </div>
+                <div class="trust">
+                    <img src="/static/images/icons8-user-50.png" alt="Trust" class="icon-info">   
+                    <h2>Trust your driver</h2>
+                    <p>Trust and safety are paramount in our system, as we diligently verify all users for your protection. With thorough background checks, license validation, and user reviews, you can trust your driver and enjoy peace of mind during your journey. This trust not only enhances the travel experience but also fosters a secure and interconnected community of travelers.</p>
+                </div>
+                <div class="easy">
+                    <img src="/static/images/icons8-easy-100.png" alt="Easy" class="icon-info">  
+                    <h2>Quick and easy to use</h2>
+                    <p>Booking rides and connecting with drivers is quick and straightforward, ensuring that you can easily find and arrange your shared travel without any unnecessary complications or delays. Our intuitive interface makes the entire process a breeze, saving you time and effort while still prioritizing safety and convenience.</p>
+                </div> 
+            </div>
+</body>
+{% endblock %}
