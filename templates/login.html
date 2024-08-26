@@ -2,17 +2,21 @@
 {% block title %}Login{% endblock %}
 {% block content %}
 <body>
-    <h1>Login</h1>
-    <form action="{{ url_for('login') }}" method="POST">
-        <p>
-            <label for="username">Username:</label>
-            <input type="text" name="username" id="username" required>
-        </p>
-        <p>
-            <label for="password">Password:</label>
-            <input type="password" name="password" id="password" required>
-        </p>
-        <p><input type="submit" value="Login"></p>
-    </form>
+    <h1 class="header">Login</h1>
+    <div class="center-grid">
+        <div class="trip-form-container">
+            <br>
+            <form action="{{ url_for('login') }}" method="post">
+                <div class="msg" style="color: red;">{{ msg }}</div>
+                Email: 
+                <input id="email" name="email" required type="text" placeholder="Enter Your Email" value="{{email}}" class="textbox"/><br>
+                Password: 
+                <input id="password" name="password" required type="password" placeholder="Enter Your Password" class="textbox"/><br>
+                <input type="submit" class="search-button" value="Sign In"><br>
+            </form>
+            <p class="bottom">Don't have an account?  <a class="bottom" href="{{url_for('register')}}"> Sign Up here</a></p>
+            <!-- <p class="bottom">Forgotten Password?  <a class="bottom" href="{{url_for('forgot_password')}}"> Reset Password</a></p> -->
+        </div>
+    </div>
 </body>
 {% endblock %}
