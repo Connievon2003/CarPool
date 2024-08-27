@@ -263,6 +263,7 @@ def sendResetPasswordVerification(s, email, context, sender_email, sender_passwo
         return False
     
     #Verifies the user login details and adds the user to the session
+
 def verifyLoginSimpliied(email, password, loginTable):
     try:
         #Checks if the form has been filled
