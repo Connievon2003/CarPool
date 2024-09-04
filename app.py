@@ -30,32 +30,31 @@ def index():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    def login():
-        if 'loggedin' in session:
-            return redirect(url_for('home'))
-        else:
-            if request.method == 'POST' and 'email' in request.form and 'password' in request.form:
-                email = request.form['email'].lower()
-                password = request.form['password']
-                                
-                # msg = helper_functions.verifyLogin(email, password, loginTable, s, context, sender_email, sender_password)
-                msg = helper_functions.verifyLoginSimpliied(email, password, loginTable)
-                
-                if msg == "Logged in successfully!":
-                    return redirect(url_for('home'))
-                
-                # if msg == "Validate Email":
-                #     return render_template('validate_email.html')
-
-                else:
-                    return render_template('login.html', msg = msg, email = email)
+    if 'loggedin' in session:
+        return redirect(url_for('home'))
+    else:
+        if request.method == 'POST' and 'email' in request.form and 'password' in request.form:
+            email = request.form['email'].lower()
+            password = request.form['password']
+                            
+            # msg = helper_functions.verifyLogin(email, password, loginTable, s, context, sender_email, sender_password)
+            msg = helper_functions.verifyLoginSimpliied(email, password, loginTable)
             
-            if 'msg' in session:
-                msg = session.get('msg')
-                session.pop('msg', None)
-                return render_template('login.html', msg = msg)
+            if msg == "Logged in successfully!":
+                return redirect(url_for('home'))
+            
+            # if msg == "Validate Email":
+            #     return render_template('validate_email.html')
+
             else:
-                return render_template('login.html')
+                return render_template('login.html', msg = msg, email = email)
+        
+        if 'msg' in session:
+            msg = session.get('msg')
+            session.pop('msg', None)
+            return render_template('login.html', msg = msg)
+        else:
+            return render_template('login.html')
 
 @app.route('/logout')
 def logout():
